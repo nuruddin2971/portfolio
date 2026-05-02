@@ -97,15 +97,34 @@ const Footer = () => {
           <div className="md:col-span-2 lg:col-span-4 mt-12 lg:mt-0">
             <h4 className="text-white font-bold text-lg uppercase tracking-widest mb-8">Let's Connect</h4>
             <p className="text-slate-500 text-lg mb-6">Interested in working together or just want to say hi?</p>
-            <motion.a
-              href="mailto:nuruddin2971@gmail.com"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-3 text-white font-bold text-xl group"
-            >
-              nuruddin2971@gmail.com
-              <span className="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
-            </motion.a>
+            <div className="flex flex-col gap-4">
+              <motion.a
+                href="mailto:nuruddin2971@gmail.com"
+                whileHover={{ x: 5 }}
+                className="inline-flex items-center gap-3 text-white font-bold text-lg group hover:text-primary transition-colors"
+              >
+                <span className="material-symbols-outlined text-primary text-xl">mail</span>
+                nuruddin2971@gmail.com
+              </motion.a>
+              <motion.a
+                href="tel:+60178152971"
+                whileHover={{ x: 5 }}
+                className="inline-flex items-center gap-3 text-white font-bold text-lg group hover:text-primary transition-colors"
+              >
+                <span className="material-symbols-outlined text-primary text-xl">call</span>
+                +60178152971
+              </motion.a>
+              <motion.a
+                href="https://wa.me/60178152971"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ x: 5 }}
+                className="inline-flex items-center gap-3 text-white font-bold text-lg group hover:text-primary transition-colors"
+              >
+                <span className="material-symbols-outlined text-primary text-xl">chat</span>
+                WhatsApp (+60178152971)
+              </motion.a>
+            </div>
           </div>
         </div>
 

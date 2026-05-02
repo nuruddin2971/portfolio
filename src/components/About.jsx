@@ -13,14 +13,14 @@ const About = () => {
       {/* Decorative background element */}
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-        {/* Left Column: Narrative */}
-        <div className="lg:col-span-7 space-y-8">
+      <div className="flex flex-col gap-16 items-center">
+        {/* Top Section: Narrative */}
+        <div className="max-w-4xl w-full space-y-10">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="space-y-4"
+            className="space-y-4 text-center"
           >
             <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-primary">My Story</h2>
             <h3 className="text-4xl md:text-5xl font-black text-white leading-tight font-['Space_Grotesk']">
@@ -77,8 +77,8 @@ const About = () => {
           </div>
         </div>
 
-        {/* Right Column: Stats & Visuals */}
-        <div className="lg:col-span-5 grid grid-cols-1 gap-6">
+        {/* Bottom Section: Stats & Visuals */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
           {stats.map((stat, i) => (
             <motion.div
               key={i}
@@ -105,7 +105,7 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.6 }}
-            className="relative mt-8 p-8 rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-tertiary/10 border border-white/5 overflow-hidden group"
+            className="relative p-8 rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-tertiary/10 border border-white/5 overflow-hidden group h-full"
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-3xl rounded-full -mr-16 -mt-16 group-hover:bg-primary/30 transition-colors"></div>
             <h4 className="text-white font-bold text-xl mb-4 relative z-10">Current Goal</h4>

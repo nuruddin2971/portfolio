@@ -6,30 +6,28 @@ const Skills = () => {
     {
       title: 'Frontend',
       skills: [
-        { name: 'React', icon: 'deployed_code', level: 90 },
-        { name: 'Next.js', icon: 'bolt', level: 85 },
-        { name: 'JavaScript', icon: 'javascript', level: 95 },
-        { name: 'Tailwind CSS', icon: 'brush', level: 98 },
-        { name: 'HTML5', icon: 'html', level: 100 },
-        { name: 'CSS3', icon: 'css', level: 95 },
+        { name: 'React', icon: 'deployed_code', color: '#61DAFB' },
+        { name: 'Next.js', icon: 'bolt', color: '#FFFFFF' },
+        { name: 'JavaScript', icon: 'javascript', color: '#F7DF1E' },
+        { name: 'Tailwind CSS', icon: 'brush', color: '#38B2AC' },
       ]
     },
     {
       title: 'Backend',
       skills: [
-        { name: 'Node.js', icon: 'dns', level: 80 },
-        { name: 'Express', icon: 'terminal', level: 75 },
-        { name: 'MongoDB', icon: 'database', level: 70 },
-        { name: 'Firebase', icon: 'local_fire_department', level: 85 },
+        { name: 'Node.js', icon: 'dns', color: '#339933' },
+        { name: 'Express', icon: 'terminal', color: '#FFFFFF' },
+        { name: 'MongoDB', icon: 'database', color: '#47A248' },
+        { name: 'Firebase', icon: 'local_fire_department', color: '#FFCA28' },
       ]
     },
     {
       title: 'Tools & Others',
       skills: [
-        { name: 'Git', icon: 'account_tree', level: 92 },
-        { name: 'GitHub', icon: 'code_blocks', level: 95 },
-        { name: 'VS Code', icon: 'integration_instructions', level: 98 },
-        { name: 'UI/UX', icon: 'design_services', level: 80 },
+        { name: 'Git', icon: 'account_tree', color: '#F05032' },
+        { name: 'GitHub', icon: 'code_blocks', color: '#FFFFFF' },
+        { name: 'VS Code', icon: 'integration_instructions', color: '#007ACC' },
+        { name: 'UI/UX', icon: 'design_services', color: '#FF61F6' },
       ]
     }
   ];
@@ -87,35 +85,40 @@ const Skills = () => {
               <div className="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent"></div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               {category.skills.map((skill, skillIdx) => (
                 <motion.div
                   key={skill.name}
                   variants={itemVariants}
-                  whileHover={{ scale: 1.02, x: 5 }}
-                  className="glass p-5 rounded-2xl border border-white/5 flex flex-col gap-4 group hover:border-primary/20 transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  style={{ '--skill-color': skill.color }}
+                  className="relative aspect-square rounded-2xl border border-white/5 flex flex-col items-center justify-center group bg-slate-900/60 backdrop-blur-md hover:bg-slate-800/80 transition-all duration-300 cursor-default"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <span className="material-symbols-outlined text-white/70 group-hover:text-primary transition-colors">
-                          {skill.icon}
-                        </span>
-                      </div>
-                      <span className="font-bold text-white group-hover:text-primary transition-colors">{skill.name}</span>
+                  {/* Custom Tooltip */}
+                  <div className="absolute -top-14 opacity-0 group-hover:opacity-100 group-hover:-translate-y-2 transition-all duration-300 pointer-events-none z-10 flex flex-col items-center">
+                    <div className="px-4 py-2 bg-slate-800 border border-white/10 rounded-xl shadow-2xl backdrop-blur-md">
+                      <span className="text-lg font-black tracking-wide text-[var(--skill-color)] whitespace-nowrap drop-shadow-[0_0_8px_var(--skill-color)]">
+                        {skill.name}
+                      </span>
                     </div>
-                    <span className="text-xs font-medium text-slate-500 uppercase tracking-tighter">{skill.level}%</span>
+                    {/* Tooltip triangle arrow */}
+                    <div className="w-3 h-3 bg-slate-800 border-r border-b border-white/10 rotate-45 -mt-1.5 shadow-lg"></div>
                   </div>
-                  
-                  {/* Graphical indicator (Progress Bar) */}
-                  <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      transition={{ duration: 1.5, ease: "easeOut" }}
-                      className="h-full bg-gradient-primary rounded-full shadow-[0_0_10px_rgba(78,222,163,0.3)]"
-                    />
-                  </div>
+
+                  <motion.span 
+                    animate={{ y: [0, -8, 0] }}
+                    whileHover={{ rotate: 5, scale: 1.1 }}
+                    transition={{ 
+                      repeat: Infinity, 
+                      duration: 3 + (skillIdx % 2),
+                      ease: "easeInOut",
+                      delay: skillIdx * 0.3
+                    }}
+                    style={{ fontSize: '80px' }}
+                    className="material-symbols-outlined text-white/50 transition-colors duration-300 group-hover:text-[var(--skill-color)]"
+                  >
+                    {skill.icon}
+                  </motion.span>
                 </motion.div>
               ))}
             </div>

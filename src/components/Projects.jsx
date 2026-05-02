@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import ProjectModal from './ProjectModal';
+import chefsPaletteImg from '../assets/chefs_palette.png';
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -33,7 +34,7 @@ const Projects = () => {
       description: "A recipe discovery platform connecting food enthusiasts with professional chefs. Includes advanced search, calorie counters, and user review systems.",
       tech: ["Next.js", "MongoDB", "Express"],
       techIcons: ["restaurant", "set_meal", "nutrition", "reviews"],
-      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCpUe8X6_yO2e5V-7-yT8fK6J2yN7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP7uP",
+      image: chefsPaletteImg,
       liveLink: "https://chefs-palette-nuruddin.netlify.app/",
       githubLink: "https://github.com/nuruddin2971/chefs-palette",
       challenges: "Developing a robust search algorithm that could handle misspelled ingredients and filter by multiple dietary restrictions simultaneously. Balancing the load for high-resolution images was critical for performance.",
@@ -43,32 +44,28 @@ const Projects = () => {
 
   return (
     <section id="work" className="py-24 px-margin max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
-        <div className="space-y-4">
-          <motion.h2 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="text-sm font-bold uppercase tracking-[0.4em] text-tertiary"
-          >
-            Portfolio
-          </motion.h2>
-          <motion.h3 
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-white font-['Space_Grotesk']"
-          >
-            Featured <span className="text-tertiary">Projects</span>
-          </motion.h3>
-        </div>
-        <div className="h-px flex-1 bg-white/10 hidden md:block mb-4 mx-12"></div>
-        <motion.p 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="text-slate-500 max-w-xs md:text-right"
+      <div className="flex flex-col items-center text-center gap-4 mb-20">
+        <motion.h2 
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-sm font-bold uppercase tracking-[0.4em] text-tertiary"
         >
-          A selection of my best work, spanning e-commerce, web portals, and creative platforms.
-        </motion.p>
+          Portfolio
+        </motion.h2>
+        <motion.h3 
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="text-4xl md:text-6xl font-black text-white font-['Space_Grotesk']"
+        >
+          Featured <span className="text-tertiary">Projects</span>
+        </motion.h3>
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="w-24 h-px bg-gradient-to-r from-transparent via-tertiary to-transparent mt-2"
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -1,138 +1,219 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import {
+  ArrowUp,
+  Terminal,
+  Mail,
+  MessageSquare,
+  Copy,
+  Check,
+  Sparkles,
+  ArrowRight
+} from 'lucide-react';
+import { GithubIcon, LinkedinIcon, TwitterIcon, FacebookIcon } from './Icons';
 
 const Footer = () => {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText('nuruddin2971@gmail.com');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
+  const navLinks = [
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Education', href: '#education' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
   const socialLinks = [
     {
       name: 'GitHub',
       href: 'https://github.com/nuruddin2971',
-      icon: (
-        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-        </svg>
-      )
+      icon: <GithubIcon className="w-4 h-4" />,
+      color: 'hover:border-[#4edea3]/50 hover:text-[#4edea3] hover:shadow-[0_0_15px_rgba(78,222,163,0.3)]'
     },
     {
       name: 'LinkedIn',
       href: 'https://www.linkedin.com/in/mohammad-nur-uddin-dev/',
-      icon: (
-        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-        </svg>
-      )
+      icon: <LinkedinIcon className="w-4 h-4" />,
+      color: 'hover:border-[#38bdf8]/50 hover:text-[#38bdf8] hover:shadow-[0_0_15px_rgba(56,189,248,0.3)]'
     },
     {
-      name: 'X',
-      href: '#',
-      icon: (
-        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-          <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932L18.901 1.153zM17.61 20.644h2.039L6.486 3.24H4.298l13.312 17.404z" />
-        </svg>
-      )
+      name: 'Twitter / X',
+      href: 'https://twitter.com/',
+      icon: <TwitterIcon className="w-4 h-4" />,
+      color: 'hover:border-[#adc6ff]/50 hover:text-[#adc6ff] hover:shadow-[0_0_15px_rgba(173,198,255,0.3)]'
+    },
+    {
+      name: 'Facebook',
+      href: 'https://facebook.com/',
+      icon: <FacebookIcon className="w-4 h-4" />,
+      color: 'hover:border-[#818cf8]/50 hover:text-[#818cf8] hover:shadow-[0_0_15px_rgba(129,140,248,0.3)]'
     }
   ];
 
+  const scrollToSection = (e, href) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const el = document.getElementById(targetId);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <footer className="w-full pt-32 pb-12 px-margin bg-slate-950/80 backdrop-blur-xl border-t border-white/5 font-['Space_Grotesk']">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-24">
-          {/* Brand Column */}
-          <div className="md:col-span-1 lg:col-span-5 block">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="text-4xl font-black text-white mb-8"
-            >
-              Uddin<span className="text-primary">Stack</span>
-            </motion.div>
-            <p className="text-slate-400 text-lg leading-relaxed mb-8">
-              Crafting premium digital experiences through technical excellence and creative precision.
+    <footer className="w-full pt-20 pb-12 px-6 md:px-12 bg-slate-950 border-t border-white/10 relative overflow-hidden font-['Space_Grotesk']">
+      {/* Background radial ambient lights */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-tertiary/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10 space-y-16">
+        {/* Main 3-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12 items-start">
+          {/* Column 1: Brand & Persona */}
+          <div className="space-y-5">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-tertiary/20 via-primary/15 to-transparent border border-white/15 flex items-center justify-center shadow-lg shadow-tertiary/10">
+                <Terminal className="w-5 h-5 text-tertiary" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-2xl font-black text-white tracking-tight flex items-center gap-1.5">
+                  Mohammad
+                  <Sparkles className="w-4 h-4 text-tertiary" />
+                </span>
+                <span className="text-[11px] text-slate-400 font-mono tracking-widest uppercase">
+                  Full Stack Developer
+                </span>
+              </div>
+            </div>
+
+            <p className="text-sm text-slate-300 font-['Inter'] leading-relaxed">
+              Crafting high-performance web applications, scalable architectures, and modern digital experiences. Dedicated to clean code, robust backend engineering, and intuitive design systems.
             </p>
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <motion.a
-                  key={social.name}
-                  href={social.href}
+
+            {/* Social Links Row */}
+            <div className="flex items-center gap-3 pt-2">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ y: -5, scale: 1.1 }}
-                  className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-white/50 hover:text-primary border border-white/10 transition-all duration-300"
-                  aria-label={social.name}
+                  aria-label={s.name}
+                  className={`w-10 h-10 rounded-xl glass border border-white/10 flex items-center justify-center text-slate-300 transition-all duration-300 cursor-pointer ${s.color}`}
                 >
-                  {social.icon}
-                </motion.a>
+                  {s.icon}
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Links Column */}
-          <div className="md:col-span-1 lg:col-span-3">
-            <h4 className="text-white font-bold text-lg uppercase tracking-widest mb-8">Navigation</h4>
-            <ul className="space-y-4">
-              {[
-                { name: 'Home', href: '#home' },
-                { name: 'About', href: '#about' },
-                { name: 'Skills', href: '#skills' },
-                { name: 'Work', href: '#work' },
-                { name: 'Contact', href: '#contact' }
-              ].map((link) => (
-                <li key={link.name}>
-                  <motion.a
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document.getElementById(link.href.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    whileHover={{ x: 5, color: '#4edea3' }}
-                    className="text-slate-500 text-lg transition-colors inline-block"
-                  >
+          {/* Column 2: Navigation Links */}
+          <div className="space-y-5">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-200 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              <span>Quick Navigation</span>
+            </h4>
+
+            <div className="grid grid-cols-2 gap-2.5 font-['Inter']">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => scrollToSection(e, link.href)}
+                  className="px-3.5 py-2.5 rounded-xl glass border border-white/5 hover:border-white/20 text-slate-300 hover:text-white hover:bg-white/[0.05] transition-all cursor-pointer text-xs flex items-center justify-between group"
+                >
+                  <span className="font-medium group-hover:translate-x-1 transition-transform">
                     {link.name}
-                  </motion.a>
-                </li>
+                  </span>
+                  <ArrowRight className="w-3 h-3 text-slate-500 group-hover:text-tertiary group-hover:translate-x-0.5 transition-all" />
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Newsletter/Contact Column */}
-          <div className="md:col-span-2 lg:col-span-4 mt-12 lg:mt-0">
-            <h4 className="text-white font-bold text-lg uppercase tracking-widest mb-8">Let's Connect</h4>
-            <p className="text-slate-500 text-lg mb-6">Interested in working together or just want to say hi?</p>
-            <div className="flex flex-col gap-4">
-              <motion.a
-                href="mailto:nuruddin2971@gmail.com"
-                whileHover={{ x: 5 }}
-                className="inline-flex items-center gap-3 text-white font-bold text-lg group hover:text-primary transition-colors"
-              >
-                <span className="material-symbols-outlined text-primary text-xl">mail</span>
-                nuruddin2971@gmail.com
-              </motion.a>
-              <motion.a
-                href="tel:+60178152971"
-                whileHover={{ x: 5 }}
-                className="inline-flex items-center gap-3 text-white font-bold text-lg group hover:text-primary transition-colors"
-              >
-                <span className="material-symbols-outlined text-primary text-xl">call</span>
-                +60178152971
-              </motion.a>
-              <motion.a
+          {/* Column 3: Contact Details */}
+          <div className="space-y-5">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-200 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-tertiary" />
+              <span>Let's Connect</span>
+            </h4>
+
+            <div className="space-y-3 font-['Inter'] text-xs">
+              {/* Email with 1-click copy */}
+              <div className="p-3.5 rounded-2xl glass border border-white/10 flex items-center justify-between gap-3 group">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono text-slate-400 uppercase">Email Address</div>
+                    <div className="font-bold text-white font-['Space_Grotesk'] text-sm">
+                      nuruddin2971@gmail.com
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  onClick={copyEmail}
+                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                  title="Copy email"
+                >
+                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </div>
+
+              {/* WhatsApp & Phone */}
+              <a
                 href="https://wa.me/60178152971"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ x: 5 }}
-                className="inline-flex items-center gap-3 text-white font-bold text-lg group hover:text-primary transition-colors"
+                className="p-3.5 rounded-2xl glass border border-white/10 hover:border-emerald-400/40 hover:bg-emerald-500/[0.04] flex items-center gap-3 transition-all group cursor-pointer"
               >
-                <span className="material-symbols-outlined text-primary text-xl">chat</span>
-                WhatsApp (+60178152971)
-              </motion.a>
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                  <MessageSquare className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-mono text-slate-400 uppercase">WhatsApp & Phone</div>
+                  <div className="font-bold text-white font-['Space_Grotesk'] text-sm group-hover:text-emerald-400 transition-colors">
+                    +60178152971
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-slate-600 text-xs uppercase tracking-[0.3em]">
-          <div>© 2024 Mohammad Nur Uddin. All Rights Reserved.</div>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+        {/* Bottom Bar: Copyright & Back-to-Top */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+          <div>
+            © {new Date().getFullYear()} <span className="font-bold text-white">Mohammad Nur Uddin</span>. All Rights Reserved.
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="text-slate-400 text-[11px] hidden md:inline">
+              Crafted with React, Tailwind CSS & Framer Motion
+            </span>
+
+            {/* Back to top button */}
+            <button
+              onClick={scrollToTop}
+              className="px-4 py-2 rounded-full glass border border-white/15 hover:border-tertiary/50 hover:bg-white/10 flex items-center gap-2 text-slate-300 hover:text-tertiary transition-all shadow-md cursor-pointer group active:scale-95"
+              aria-label="Scroll back to top"
+              title="Back to top"
+            >
+              <span className="text-[11px] font-bold">Back to Top</span>
+              <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+            </button>
           </div>
         </div>
       </div>
